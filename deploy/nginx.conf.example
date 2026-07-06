@@ -1,0 +1,14 @@
+# SPA fallback for the Sky Ports build (dist/) served by Nginx.
+# Drop the `location /` block below into your server {} config, pointed at
+# the build output directory, so direct refreshes on routes like /about or
+# /technology serve index.html instead of 404ing.
+server {
+  listen 80;
+  server_name www.sky-ports.com;
+  root /var/www/sky-ports/dist;
+  index index.html;
+
+  location / {
+    try_files $uri $uri/ /index.html;
+  }
+}
